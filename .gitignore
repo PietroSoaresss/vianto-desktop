@@ -1,0 +1,16 @@
+/target/
+/dist/
+/data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+.env
+.env.*
+*.jks
+*.p12
+*.pem
+.idea/
+*.iml
