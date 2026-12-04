@@ -8,6 +8,7 @@ import java.util.Locale;
 import br.edu.ifrs.vianto.model.Motorista;
 import br.edu.ifrs.vianto.repository.BancoDados;
 import br.edu.ifrs.vianto.repository.MotoristaRepository;
+import br.edu.ifrs.vianto.repository.ViagemRepository;
 import jakarta.persistence.EntityManager;
 
 public final class MotoristaService {
@@ -15,6 +16,7 @@ public final class MotoristaService {
 
     private final BancoDados banco;
     private final MotoristaRepository repositorio = new MotoristaRepository();
+    private final ViagemRepository viagens = new ViagemRepository();
 
     public MotoristaService(BancoDados banco) {
         this.banco = banco;
@@ -57,7 +59,11 @@ public final class MotoristaService {
 
     public void excluir(long id) {
         banco.transacao(em -> {
-            repositorio.excluir(em, buscar(em, id));
+            Motorista motorista = buscar(em, id);
+            if (viagens.possuiMotorista(em, id)) {
+                throw new RegraNegocioException("Motorista vinculado a uma viagem. Inative o cadastro para preservar o histórico.");
+            }
+            repositorio.excluir(em, motorista);
             return null;
         });
     }
