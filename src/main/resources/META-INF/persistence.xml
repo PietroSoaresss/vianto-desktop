@@ -6,6 +6,7 @@
     <persistence-unit name="vianto" transaction-type="RESOURCE_LOCAL">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
         <class>br.edu.ifrs.vianto.model.Motorista</class>
+        <class>br.edu.ifrs.vianto.model.Veiculo</class>
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.sqlite.JDBC"/>
