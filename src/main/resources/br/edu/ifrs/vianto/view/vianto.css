@@ -50,3 +50,26 @@
 .descricao {
     -fx-text-fill: #4b5877;
 }
+
+.subtitulo {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #192952;
+}
+
+.formulario {
+    -fx-padding: 18px;
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: #dde3f5;
+    -fx-border-radius: 8px;
+}
+
+.botao-primario {
+    -fx-background-color: -vianto-azul;
+    -fx-text-fill: white;
+}
+
+.botao-perigo {
+    -fx-text-fill: #b3261e;
+}

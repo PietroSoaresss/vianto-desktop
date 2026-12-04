@@ -3,6 +3,7 @@ package br.edu.ifrs.vianto;
 import java.io.IOException;
 import java.nio.file.Path;
 
+import br.edu.ifrs.vianto.controller.PrincipalController;
 import br.edu.ifrs.vianto.repository.BancoDados;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -40,12 +41,14 @@ public final class ViantoApplication extends Application {
             return;
         }
 
-        Parent raiz = FXMLLoader.load(ViantoApplication.class.getResource("view/principal.fxml"));
+        var carregador = new FXMLLoader(ViantoApplication.class.getResource("view/principal.fxml"));
+        carregador.setControllerFactory(tipo -> new PrincipalController(banco));
+        Parent raiz = carregador.load();
         janela.setTitle("Vianto Desktop");
         janela.getIcons().add(new Image(ViantoApplication.class.getResource("images/vianto-logo.png").toExternalForm()));
-        janela.setMinWidth(640);
-        janela.setMinHeight(400);
-        janela.setScene(new Scene(raiz, 900, 560));
+        janela.setMinWidth(900);
+        janela.setMinHeight(520);
+        janela.setScene(new Scene(raiz, 1000, 620));
         janela.show();
     }
 
