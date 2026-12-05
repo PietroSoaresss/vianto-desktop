@@ -25,6 +25,8 @@
             <Button text="Início" maxWidth="Infinity" onAction="#mostrarInicio" styleClass="item-navegacao"/>
             <Button text="Motoristas" maxWidth="Infinity" onAction="#mostrarMotoristas" styleClass="item-navegacao"/>
             <Button text="Veículos" maxWidth="Infinity" onAction="#mostrarVeiculos" styleClass="item-navegacao"/>
+            <Button fx:id="navegarViagens" text="Viagens" maxWidth="Infinity"
+                    onAction="#mostrarViagens" styleClass="item-navegacao"/>
         </VBox>
     </left>
 </BorderPane>

@@ -73,3 +73,7 @@
 .botao-perigo {
     -fx-text-fill: #b3261e;
 }
+
+.tela-viagens, .tela-viagens > .viewport {
+    -fx-background-color: transparent;
+}
