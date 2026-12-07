@@ -47,6 +47,35 @@ Os casos de Viagens cobrem:
 
 O acesso a dados continua por JPA, e a revalidação e a alteração de status acontecem na mesma transação. Nenhum novo comentário foi incluído no código. Os testes existentes de Pietro não foram executados nesta rodada.
 
+## Etapa 06 fluxo completo e persistência
+
+A validação de 07/12/2026 parte da etapa 05 integrada em `7f82750`, de Pietro. O ambiente permaneceu Windows 11, Eclipse Temurin **JDK 25.0.3+9** e Maven Wrapper **3.9.16**.
+
+Comando executado:
+
+```powershell
+.\mvnw.cmd --batch-mode --no-transfer-progress "-Dtest=FluxoAplicacaoTest,FluxoFrotaTest,VeiculoControllerTest,VeiculoServiceTest,ViagemServiceTest" verify
+```
+
+Resultado: **47 testes, nenhuma falha, nenhum erro e nenhum teste ignorado**, com geração do JAR. São os 41 casos anteriores de Diogo e seis novos testes de integração. As classes de testes de Pietro não foram executadas.
+
+| Classe nova | Casos | Validação observada |
+|---|---|---|
+| `FluxoAplicacaoTest` | 4 | Navegação real a partir do FXML principal; cadastro pelas telas de Motoristas e Veículos; criação, início e finalização de viagem; pesquisa e filtro de status; binding de Criar viagem com cada recurso ausente; listas e totais atualizados; alertas de validação, conflito, transição inválida, sucesso e proteção do histórico; inativação e revalidação; fechamento/reabertura do banco e da janela com recuperação do histórico. |
+| `FluxoFrotaTest` | 2 | Fluxos encadeados de service com SQLite temporário; conflitos separados de motorista e veículo depois de fechar/reabrir o banco; finalização/cancelamento e reutilização da frota; recuperação de IDs, estados e vínculos em outro reinício; inativação, reativação e bloqueio da exclusão de vinculados. |
+
+O teste de interface usa `FXMLLoader`, os Controllers e services reais, uma janela JavaFX e respostas aos Alerts. Não usa mocks nem acessa o banco local da aplicação. Na reabertura, fecha o EntityManagerFactory e cria novos services e nova janela a partir do mesmo arquivo SQLite temporário.
+
+### Falha corrigida
+
+O primeiro teste de regressão encontrou campos preenchidos após clicar em **Novo** em Motoristas quando não havia linha selecionada. O Controller agora limpa explicitamente o formulário nesse caso, ao excluir e ao salvar um motorista que não pertence ao filtro de pesquisa atual. O teste verifica também que o registro salvo permanece na listagem após remover o filtro e que a exclusão entre vários cadastros limpa a seleção e o formulário e desabilita Excluir.
+
+### Conferência no Scene Builder
+
+Foi utilizado o **Scene Builder 26.0.0** instalado em `C:\Users\Diogo\AppData\Local\SceneBuilder\SceneBuilder.exe`. Os arquivos `motoristas.fxml`, `veiculos.fxml` e `viagens.fxml` foram abertos no editor, com a hierarquia e o formulário carregados, sem erro de abertura. Os fontes FXML não foram regravados pelo editor.
+
+As regras dos Controllers e os bindings são executados nos testes JavaFX; a abertura no Scene Builder verifica o carregamento para edição. As capturas finais para o README e o diagrama pertencem à etapa 07.
+
 ## Próximo ponto de retomada
 
-Pietro implementará a tela e o histórico de Viagens no commit 05, usando o [contrato da etapa 04](etapa04-viagens.md). A conferência completa de navegação e a validação no Scene Builder pertencem à etapa 06, depois da tela de Viagens.
+Pietro retoma no commit 07, para README, diagrama, capturas reais e roteiro do vídeo. Diogo retoma no 08 depois da integração do 07 e com a URL real do vídeo. O vídeo não foi publicado e nada foi enviado ao Moodle nesta validação.

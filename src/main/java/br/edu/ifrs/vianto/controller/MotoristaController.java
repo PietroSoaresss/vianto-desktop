@@ -73,6 +73,7 @@ public final class MotoristaController {
     @FXML
     private void novo() {
         tabela.getSelectionModel().clearSelection();
+        preencher(null);
         nome.requestFocus();
     }
 
@@ -87,7 +88,7 @@ public final class MotoristaController {
             motoristas.stream()
                     .filter(m -> m.getId().equals(salvo.getId()))
                     .findFirst()
-                    .ifPresent(tabela.getSelectionModel()::select);
+                    .ifPresentOrElse(tabela.getSelectionModel()::select, this::novo);
             alertar(Alert.AlertType.INFORMATION, "Motorista " + salvo.getNome() + " salvo.");
         });
     }
@@ -107,6 +108,7 @@ public final class MotoristaController {
             executar(() -> {
                 servico.excluir(selecionado.getId());
                 recarregar();
+                novo();
             });
         }
     }
