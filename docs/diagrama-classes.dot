@@ -1,0 +1,40 @@
+digraph ViantoDesktop {
+    graph [rankdir=TB, pad=0.35, nodesep=0.42, ranksep=1.1, bgcolor="#f5f7ff",
+           fontname="Arial", fontsize=22, fontcolor="#192952",
+           labelloc=t, labeljust=l, label="Vianto Desktop | Modelo de classes"];
+    node [shape=plain, fontname="Arial", fontsize=16, fontcolor="#192952"];
+    edge [fontname="Arial", fontsize=13, labelfontsize=15, color="#436eee",
+          fontcolor="#192952", labelfontcolor="#192952", penwidth=1.6, arrowsize=0.8];
+
+    viagem [label=<
+        <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="12" BGCOLOR="white" COLOR="#436eee">
+            <TR><TD BGCOLOR="#2949b7"><FONT COLOR="white"><B>Viagem</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BALIGN="LEFT">- id : Long<BR/>- origem : String<BR/>- destino : String<BR/>- data : LocalDate<BR/>- status : StatusViagem<BR/>- motorista : Motorista<BR/>- veiculo : Veiculo</TD></TR>
+        </TABLE>
+    >];
+
+    motorista [label=<
+        <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="12" BGCOLOR="white" COLOR="#436eee">
+            <TR><TD BGCOLOR="#2949b7"><FONT COLOR="white"><B>Motorista</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BALIGN="LEFT">- id : Long<BR/>- nome : String<BR/>- identificacao : String<BR/>- ativo : boolean</TD></TR>
+        </TABLE>
+    >];
+
+    veiculo [label=<
+        <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="12" BGCOLOR="white" COLOR="#436eee">
+            <TR><TD BGCOLOR="#2949b7"><FONT COLOR="white"><B>Veiculo</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT" BALIGN="LEFT">- id : Long<BR/>- placa : String<BR/>- modelo : String<BR/>- ativo : boolean</TD></TR>
+        </TABLE>
+    >];
+
+    status [label=<
+        <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="12" BGCOLOR="white" COLOR="#8897c5">
+            <TR><TD BGCOLOR="#e7eeff"><FONT POINT-SIZE="12">&lt;&lt;enum&gt;&gt;</FONT><BR/><B>StatusViagem</B></TD></TR>
+            <TR><TD ALIGN="LEFT" BALIGN="LEFT">PLANEJADA<BR/>EM_ANDAMENTO<BR/>FINALIZADA<BR/>CANCELADA</TD></TR>
+        </TABLE>
+    >];
+
+    viagem -> motorista [taillabel="0..*", headlabel="1", labeldistance=2.1];
+    viagem -> veiculo [taillabel="0..*", headlabel="1", labelangle=40, labeldistance=2.4];
+    viagem -> status [style=dashed, label="status", color="#6275ab", arrowhead=open];
+}
