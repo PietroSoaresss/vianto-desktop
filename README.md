@@ -4,6 +4,9 @@ Trabalho final de **Linguagem de Programação III do IFRS**, desenvolvido por *
 
 Organizar viagens exige saber quais motoristas e veículos já estão em uso. O Vianto Desktop centraliza os cadastros, permite planejar e acompanhar as viagens e impede a dupla alocação de um recurso ao iniciar uma viagem. O histórico permanece disponível depois de fechar o aplicativo.
 
+## Apresentação
+Video de Apresentação: https://youtu.be/tAf-qIzaV0I
+
 É um projeto acadêmico independente do Vianto real. Ele funciona localmente com dados fictícios.
 
 ## Funcionalidades
@@ -79,6 +82,4 @@ Ao tentar iniciar outra viagem com o mesmo motorista, o aplicativo avisa que o r
 
 ![Alerta do Vianto Desktop informando que o motorista está em outra viagem em andamento](docs/capturas/bloqueio-alocacao.png)
 
-## Apresentação
 
-[Roteiro da demonstração de Pietro e Diogo](docs/roteiro-video.md)
